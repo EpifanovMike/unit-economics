@@ -5,427 +5,461 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Справка — Финансовая модель и Unit-экономика</title>
   <link rel="stylesheet" href="style.css">
-  <script>
-    (function () {
-      try {
-        var t = localStorage.getItem('unit_econ_theme');
-        if (t === 'light' || t === 'dark') {
-          document.documentElement.setAttribute('data-theme', t);
-        }
-      } catch (e) {}
-    })();
-  </script>
+  <link rel="stylesheet" href="animations.css">
   <style>
-    html { scroll-behavior: smooth; }
-    .help-wrapper { max-width: 1020px; margin: 0 auto; padding-bottom: 50px; }
-    .help-section { margin-bottom: 14px; scroll-margin-top: 16px; }
-    
-    /* Заголовок секции с кнопкой возврата к содержанию */
-    .sec-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
-    .sec-head h2 { margin: 0 !important; padding: 0 !important; border: none !important; font-size: 15px; }
-    .back-toc { font-size: 11.5px; color: var(--primary); text-decoration: none; font-weight: 600; background: var(--primary-bg); padding: 3px 8px; border-radius: 5px; white-space: nowrap; transition: background 0.15s; }
-    .back-toc:hover { background: var(--border); }
-
-    /* Оглавление */
-    .toc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 8px; margin-top: 6px; }
-    .toc-link { display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 6px; color: var(--text-main); text-decoration: none; font-weight: 600; font-size: 12.5px; transition: all 0.15s; }
-    .toc-link:hover { border-color: var(--primary); background: var(--primary-bg); color: var(--primary); }
-
-    /* Текстовые элементы и списки */
-    .help-list { padding-left: 18px; line-height: 1.55; color: var(--text-sec); }
-    .help-list li { margin-bottom: 6px; }
-    .help-list li strong { color: var(--text-main); }
-    .help-p { line-height: 1.55; color: var(--text-sec); margin-bottom: 8px; }
-    
-    /* Шаги инструкции */
-    .step-box { background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 8px; padding: 11px 14px; margin-bottom: 10px; }
-    .step-box:last-child { margin-bottom: 0; }
-    .step-title { font-weight: 700; color: var(--text-main); font-size: 13.5px; margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
-    .badge-step { background: var(--primary); color: #fff; font-size: 11px; padding: 2px 7px; border-radius: 4px; }
-    code { background: var(--border); color: var(--text-main); padding: 1px 5px; border-radius: 4px; font-family: ui-monospace, monospace; font-size: 12px; font-weight: 600; }
-
-    /* Карточки ошибок */
-    .err-item { border-left: 3px solid var(--danger-text); background: var(--danger-bg); padding: 10px 12px; border-radius: 0 6px 6px 0; margin-bottom: 10px; }
-    .err-item:last-child { margin-bottom: 0; }
-    .err-title { font-weight: 700; color: var(--danger-text); margin-bottom: 4px; font-size: 13px; }
-    .err-fix { margin-top: 5px; padding-top: 5px; border-top: 1px dashed var(--danger-border); color: var(--green-text); font-weight: 500; }
-
-    /* Аккордеон FAQ */
-    details.faq-item { border: 1px solid var(--border); border-radius: 7px; margin-bottom: 8px; background: var(--bg-subtle); overflow: hidden; }
-    details.faq-item:last-child { margin-bottom: 0; }
-    details.faq-item summary { padding: 9px 12px; font-weight: 700; color: var(--text-main); cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
-    details.faq-item summary::-webkit-details-marker { display: none; }
-    details.faq-item summary::after { content: '+'; font-size: 16px; color: var(--primary); font-weight: 700; }
-    details.faq-item[open] summary::after { content: '−'; }
-    details.faq-item[open] summary { background: var(--primary-bg); color: var(--primary); border-bottom: 1px solid var(--border); }
-    .faq-body { padding: 10px 12px; background: var(--bg-card); line-height: 1.5; color: var(--text-sec); }
-
-    /* Плавающая кнопка к содержанию */
-    .floating-toc { position: fixed; bottom: 20px; right: 20px; background: var(--primary); color: #fff; text-decoration: none; padding: 8px 14px; border-radius: 20px; font-weight: 600; font-size: 12.5px; box-shadow: var(--shadow-md); z-index: 999; transition: background 0.15s; }
-    .floating-toc:hover { background: var(--primary-hover); }
-
-    /* Адаптивность */
-    @media (max-width: 760px) {
-      .sec-head { flex-direction: column; align-items: flex-start; gap: 5px; }
-      .floating-toc { bottom: 12px; right: 12px; }
+    .help-wrap { max-width: 960px; margin: 0 auto; padding: 20px; }
+    .help-hero {
+      padding: 40px 32px;
+      text-align: center;
+      margin-bottom: 24px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(var(--glass-blur));
+      -webkit-backdrop-filter: blur(var(--glass-blur));
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
     }
+    .help-hero h1 {
+      font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+      margin-bottom: 12px;
+      background: linear-gradient(90deg, var(--accent-2), var(--accent-1), var(--accent-3));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      background-size: 200% 200%;
+      animation: gradientShift 6s ease infinite;
+    }
+    .help-hero p { color: var(--text-dim); font-size: 1.05rem; }
+    .help-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+      padding: 14px 20px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(var(--glass-blur));
+      -webkit-backdrop-filter: blur(var(--glass-blur));
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .help-topbar h2 {
+      font-size: 18px;
+      background: linear-gradient(90deg, var(--accent-2), var(--accent-1));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .toc-card {
+      padding: 24px 28px;
+      margin-bottom: 24px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(var(--glass-blur));
+      -webkit-backdrop-filter: blur(var(--glass-blur));
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .toc-card h3 { margin-bottom: 16px; font-size: 16px; color: var(--text); }
+    .toc-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
+    .toc-list a {
+      display: block;
+      padding: 10px 14px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--glass-border);
+      border-radius: 10px;
+      color: var(--text);
+      text-decoration: none;
+      transition: all 0.2s;
+      font-size: 13px;
+    }
+    .toc-list a:hover {
+      background: rgba(124, 108, 255, 0.15);
+      border-color: var(--accent-1);
+      transform: translateX(4px);
+    }
+    .section-card {
+      padding: 24px 28px;
+      margin-bottom: 20px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(var(--glass-blur));
+      -webkit-backdrop-filter: blur(var(--glass-blur));
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .section-card h2 {
+      font-size: 18px;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--glass-border);
+      background: linear-gradient(90deg, var(--accent-2), var(--accent-1));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .section-card h3 { font-size: 14px; margin: 16px 0 8px; color: var(--accent-2); }
+    .section-card p, .section-card li { color: var(--text-dim); line-height: 1.65; margin-bottom: 8px; font-size: 13.5px; }
+    .section-card ul, .section-card ol { padding-left: 22px; }
+    .section-card code {
+      background: rgba(124, 108, 255, 0.15);
+      color: var(--accent-2);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 12.5px;
+      font-family: "Consolas", monospace;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--glass-border);
+      margin: 12px 0;
+    }
+    .section-card table {
+      width: 100%;
+      min-width: 480px;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .section-card th, .section-card td {
+      padding: 10px 12px;
+      border: 1px solid var(--glass-border);
+      text-align: left;
+    }
+    .section-card th {
+      background: rgba(124, 108, 255, 0.12);
+      color: var(--text);
+      font-weight: 700;
+    }
+    .section-card td { color: var(--text-dim); }
 
-    /* Печать */
-    @media print {
-      .help-wrapper { padding: 0; }
-      .floating-toc, .theme-toggle, .no-print { display: none !important; }
-      .help-section { page-break-inside: avoid; }
-      .toc-grid, .step-box, .err-item, details.faq-item { border: 1px solid #d1d5db !important; background: transparent !important; }
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .info-card {
+      padding: 20px 22px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--glass-border);
+      border-radius: 14px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .info-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent-1), var(--accent-2), var(--accent-3));
+      opacity: 0.6;
+    }
+    .info-card:hover {
+      background: rgba(255,255,255,0.08);
+      border-color: var(--accent-1);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 32px rgba(124, 108, 255, 0.2);
+    }
+    .info-card__icon { font-size: 1.6rem; margin-bottom: 10px; display: inline-block; }
+    .info-card__title { font-size: 14.5px; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+    .info-card__text { font-size: 13px; color: var(--text-dim); line-height: 1.55; margin: 0; }
+
+    .mistake {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--glass-border);
+      border-left: 3px solid var(--red);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin: 12px 0;
+    }
+    .mistake strong { color: var(--red); }
+    .mistake .fix { color: var(--green); margin-top: 6px; display: block; }
+    .faq-item {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--glass-border);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-bottom: 10px;
+    }
+    .faq-item strong { color: var(--accent-2); display: block; margin-bottom: 6px; }
+    .back-link {
+      display: inline-block;
+      padding: 10px 20px;
+      background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+      color: #fff;
+      text-decoration: none;
+      border-radius: 999px;
+      font-weight: 600;
+      margin-top: 12px;
+      box-shadow: 0 6px 18px rgba(124, 108, 255, 0.35);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .back-link:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(124, 108, 255, 0.5); }
+
+    @media (max-width: 768px) {
+      .help-wrap { padding: 12px; }
+      .help-hero { padding: 28px 20px; }
+      .help-topbar { flex-direction: column; align-items: stretch; }
+      .help-topbar h2 { font-size: 16px; }
+      .section-card { padding: 18px 16px; }
+      .section-card h2 { font-size: 16px; }
+      .info-grid { grid-template-columns: 1fr; }
+      .info-card { padding: 16px; }
+      .toc-list { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .help-hero h1 { font-size: 1.4rem; }
+      .section-card h2 { font-size: 15px; }
+      .back-link { width: 100%; text-align: center; box-sizing: border-box; }
     }
   </style>
 </head>
 <body>
-  <div class="container help-wrapper">
-    
-    <!-- Верхняя панель навигации -->
-    <header class="topbar">
-      <div class="title-group">
-        <h1>📊 Справка: Финансовая модель и Unit-экономика</h1>
-      </div>
-      <div class="controls no-print">
-        <button type="button" id="themeToggleBtn" class="theme-toggle" title="Переключить тему" aria-label="Переключить тему">
-          <span class="icon-sun" aria-hidden="true">☀️</span>
-          <span class="icon-moon" aria-hidden="true">🌙</span>
-        </button>
-        <a href="index.html" style="text-decoration: none;">
-          <button type="button" class="primary">← Вернуться в калькулятор</button>
-        </a>
-      </div>
-    </header>
 
-    <!-- Блок Содержания -->
-    <section id="toc" class="card help-section">
-      <h2>📑 Содержание справочника</h2>
-      <p class="help-p">Выберите нужный раздел для быстрого перехода к инструкции, расшифровке метрик или разбору ошибок:</p>
-      <div class="toc-grid">
-        <a href="#who-needs" class="toc-link">🎯 1. Кому нужен калькулятор</a>
-        <a href="#what-for" class="toc-link">💡 2. Для чего он нужен</a>
-        <a href="#how-to-use" class="toc-link">🛠 3. Пошаговая инструкция</a>
-        <a href="#taxes" class="toc-link">🏛 4. Налоговые режимы РФ</a>
-        <a href="#metrics" class="toc-link">📖 5. Справочник метрик</a>
-        <a href="#mistakes" class="toc-link">⚠️ 6. Типичные ошибки</a>
-        <a href="#faq" class="toc-link">❓ 7. Частые вопросы (FAQ)</a>
-      </div>
-    </section>
+  <div class="bg-blobs">
+    <div class="blob blob--1"></div>
+    <div class="blob blob--2"></div>
+    <div class="blob blob--3"></div>
+  </div>
 
-    <!-- 1. Кому нужен калькулятор -->
-    <section id="who-needs" class="card help-section">
-      <div class="sec-head">
-        <h2>🎯 1. Кому нужен калькулятор</h2>
-        <a href="#toc" class="back-toc">↑ К содержанию</a>
-      </div>
-      <ul class="help-list">
-        <li><strong>Начинающим предпринимателям и стартапам</strong> — для быстрой проверки бизнес-идеи до вложения основных средств и запуска проекта.</li>
-        <li><strong>Владельцам малого и среднего бизнеса</strong> — для контроля чистой прибыли, выявления лишних издержек и планирования масштабирования.</li>
-        <li><strong>Маркетологам и трафик-менеджерам</strong> — для расчета предельно допустимой стоимости привлечения клиента (<code>CAC</code>) и оценки окупаемости рекламы (<code>ROMI</code>).</li>
-        <li><strong>Продуктовым менеджерам (Product Managers)</strong> — для прогнозирования того, как изменение конверсии, среднего чека или частоты покупок повлияет на итоговую выручку.</li>
+  <div class="help-wrap">
+
+    <div class="help-topbar">
+      <h2>📊 Справка: Финансовая модель и Unit-экономика</h2>
+      <a href="index.html" class="back-link">← Вернуться в калькулятор</a>
+    </div>
+
+    <div class="help-hero">
+      <h1>Справочник по калькулятору</h1>
+      <p>Инструкции, расшифровка метрик и разбор типичных ошибок</p>
+    </div>
+
+    <div class="toc-card" id="toc">
+      <h3>📑 Содержание справочника</h3>
+      <ul class="toc-list">
+        <li><a href="#who-needs">🎯 1. Кому нужен калькулятор</a></li>
+        <li><a href="#what-for">💡 2. Для чего он нужен</a></li>
+        <li><a href="#how-to-use">🛠 3. Пошаговая инструкция</a></li>
+        <li><a href="#taxes">🏛 4. Налоговые режимы РФ</a></li>
+        <li><a href="#metrics">📖 5. Справочник метрик</a></li>
+        <li><a href="#mistakes">⚠️ 6. Типичные ошибки</a></li>
+        <li><a href="#faq">❓ 7. Частые вопросы (FAQ)</a></li>
       </ul>
-    </section>
+    </div>
 
-    <!-- 2. Для чего он нужен -->
-    <section id="what-for" class="card help-section">
-      <div class="sec-head">
-        <h2>💡 2. Для чего он нужен</h2>
-        <a href="#toc" class="back-toc">↑ К содержанию</a>
+    <div class="section-card" id="who-needs">
+      <h2>🎯 1. Кому нужен калькулятор</h2>
+      <p style="color: var(--text-dim); margin-bottom: 4px;">Калькулятор полезен широкому кругу специалистов — от новичков до опытных менеджеров. Выберите свой профиль:</p>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <div class="info-card__icon">🚀</div>
+          <div class="info-card__title">Начинающим предпринимателям и стартапам</div>
+          <p class="info-card__text">Для быстрой проверки бизнес-идеи до вложения основных средств и запуска проекта. Поможет понять, жизнеспособна ли модель в принципе.</p>
+        </div>
+
+        <div class="info-card">
+          <div class="info-card__icon">📈</div>
+          <div class="info-card__title">Владельцам малого и среднего бизнеса</div>
+          <p class="info-card__text">Для контроля чистой прибыли, выявления лишних издержек и планирования масштабирования. Видно, где «утекают» деньги.</p>
+        </div>
+
+        <div class="info-card">
+          <div class="info-card__icon">📢</div>
+          <div class="info-card__title">Маркетологам и трафик-менеджерам</div>
+          <p class="info-card__text">Для расчета предельно допустимой стоимости привлечения клиента (<code>CAC</code>) и оценки окупаемости рекламы (<code>ROMI</code>).</p>
+        </div>
+
+        <div class="info-card">
+          <div class="info-card__icon">🧩</div>
+          <div class="info-card__title">Продуктовым менеджерам</div>
+          <p class="info-card__text">Для прогнозирования того, как изменение конверсии, среднего чека или частоты покупок повлияет на итоговую выручку.</p>
+        </div>
       </div>
-      <ul class="help-list">
-        <li><strong>Оценка реальной рентабельности.</strong> Показывает, сколько чистых денег остается у бизнеса после уплаты себестоимости, аренды, зарплат и налогов.</li>
-        <li><strong>Поиск точки безубыточности (BEP).</strong> Рассчитывает минимальное количество клиентов и объем выручки, необходимые для выхода в «ноль».</li>
-        <li><strong>Тестирование гипотез («Что, если...»).</strong> Позволяет сравнить базовый сценарий (План А) с альтернативным (План Б) — например, узнать, как изменится прибыль при росте среднего чека на 10%.</li>
-        <li><strong>Визуализация структуры расходов.</strong> Наглядная шкала в верхней части калькулятора демонстрирует, какую долю выручки «съедают» себестоимость, маркетинг, налоги и постоянные расходы.</li>
+
+      <a href="#toc" class="back-link">↑ К содержанию</a>
+    </div>
+
+    <div class="section-card" id="what-for">
+      <h2>💡 2. Для чего он нужен</h2>
+      <p style="color: var(--text-dim); margin-bottom: 4px;">Калькулятор решает четыре ключевые задачи финансового планирования:</p>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <div class="info-card__icon">💰</div>
+          <div class="info-card__title">Оценка реальной рентабельности</div>
+          <p class="info-card__text">Показывает, сколько чистых денег остается у бизнеса после уплаты себестоимости, аренды, зарплат и налогов.</p>
+        </div>
+
+        <div class="info-card">
+          <div class="info-card__icon">⚖️</div>
+          <div class="info-card__title">Поиск точки безубыточности (BEP)</div>
+          <p class="info-card__text">Рассчитывает минимальное количество клиентов и объем выручки, необходимые для выхода в «ноль».</p>
+        </div>
+
+        <div class="info-card">
+          <div class="info-card__icon">🔬</div>
+          <div class="info-card__title">Тестирование гипотез («Что, если...»)</div>
+          <p class="info-card__text">Позволяет сравнить базовый сценарий (План А) с альтернативным (План Б) — например, узнать, как изменится прибыль при росте среднего чека на 10%.</p>
+        </div>
+
+        <div class="info-card">
+          <div class="info-card__icon">📊</div>
+          <div class="info-card__title">Визуализация структуры расходов</div>
+          <p class="info-card__text">Наглядная шкала в верхней части калькулятора демонстрирует, какую долю выручки «съедают» себестоимость, маркетинг, налоги и постоянные расходы.</p>
+        </div>
+      </div>
+
+      <a href="#toc" class="back-link">↑ К содержанию</a>
+    </div>
+
+    <div class="section-card" id="how-to-use">
+      <h2>🛠 3. Как работать с калькулятором</h2>
+      <p><strong>Важно:</strong> вводите свои данные только в поля с полупрозрачной заливкой и рамкой. Остальные ячейки пересчитываются автоматически.</p>
+
+      <h3>Шаг 1. Настройка верхней панели</h3>
+      <p><strong>Налоговый режим:</strong> в выпадающем списке выберите вашу систему налогообложения. Калькулятор автоматически скроет ненужные поля и применит правильные формулы.</p>
+      <p><strong>Управление данными:</strong> нажмите <code>Демо-данные</code> для изучения модели на тестовом примере или <code>Очистить</code> для сброса.</p>
+
+      <h3>Шаг 2. Заполнение исходных данных</h3>
+      <ul>
+        <li><strong>Блок 1 «Юнит-экономика»:</strong> <code>UA</code>, <code>C1</code>, <code>AVP</code>, <code>COGS</code>, <code>APC</code>, <code>Lifetime</code>.</li>
+        <li><strong>Блок 2 «Операционные допущения»:</strong> площадь, ставка аренды, расходные материалы.</li>
+        <li><strong>Блок 3 «P&amp;L»:</strong> маркетинг (<code>AC</code>), коммерческие (<code>SC</code>), админ-персонал, патент (для ПСН).</li>
       </ul>
-    </section>
 
-    <!-- 3. Пошаговая инструкция -->
-    <section id="how-to-use" class="card help-section">
-      <div class="sec-head">
-        <h2>🛠 3. Как работать с калькулятором (пошаговая инструкция)</h2>
-        <a href="#toc" class="back-toc">↑ К содержанию</a>
-      </div>
-      
-      <div class="alert" style="display: block; margin-top: 0; margin-bottom: 12px;">
-        <strong>Важно:</strong> Вводите свои данные <strong>только в поля с белой/светлой заливкой и рамкой</strong>. Все остальные ячейки (на сером и зеленом фоне) пересчитываются автоматически.
-      </div>
+      <h3>Шаг 3. Анализ результатов</h3>
+      <p>Верхние KPI-карточки показывают итоговую Чистую прибыль, ROS и ROI. Блоки 4 и 5 — эффективность маркетинга и безубыточность.</p>
 
-      <div class="step-box">
-        <div class="step-title"><span class="badge-step">Шаг 1</span> Настройка верхней панели</div>
-        <ul class="help-list" style="margin-bottom: 0;">
-          <li><strong>Налоговый режим:</strong> В выпадающем списке слева выберите вашу систему налогообложения (например, <em>«УСН 6% (Доходы)»</em>). В зависимости от выбора калькулятор автоматически скроет ненужные поля ввода (например, для ОСНО ставки фиксированы) и применит правильные формулы налогов.</li>
-          <li><strong>Управление данными:</strong> Нажмите <code>Демо-данные</code>, чтобы изучить работу модели на тестовом примере, или <code>Очистить</code>, чтобы сбросить все значения и начать ввод с нуля.</li>
-        </ul>
-      </div>
+      <h3>Шаг 4. Сравнение сценариев и экспорт</h3>
+      <p>Нажмите <code>Копировать А → Б</code>, переключитесь на «План Б» и измените ключевые метрики. Сохраните результат кнопкой <code>Excel (.xlsx)</code> или <code>Печать / PDF</code>.</p>
+      <a href="#toc" class="back-link">↑ К содержанию</a>
+    </div>
 
-      <div class="step-box">
-        <div class="step-title"><span class="badge-step">Шаг 2</span> Заполнение исходных данных</div>
-        <ul class="help-list" style="margin-bottom: 0;">
-          <li><strong>Блок «1. Юнит-экономика и трафик»:</strong> Укажите <code>Привлеченные пользователи (UA)</code>, <code>Конверсию в покупку (C1, %)</code>, <code>Средний чек (AVP)</code>, <code>Долю себестоимости (COGS, %)</code>, а также <code>Покупок на клиента (APC)</code> и <code>Время жизни клиента (Lifetime)</code>.</li>
-          <li><strong>Блок «2. Операционные допущения»:</strong> Впишите <code>Площадь аренды (м²)</code>, <code>Ставку аренды за м²</code> и стоимость <code>Расходных материалов на 1 покупку</code> (упаковка, пакеты, расходники).</li>
-          <li><strong>Блок «3. Отчет о прибылях и убытках (P&amp;L)»:</strong> Заполните <code>Расходы на маркетинг (AC)</code>, <code>Коммерческие расходы (SC)</code> и зарплату <code>Административного персонала (Admin OPEX)</code>. Если вы выбрали <strong>ПСН (Патент)</strong>, здесь также появится поле для ввода стоимости патента.</li>
-        </ul>
-      </div>
-
-      <div class="step-box">
-        <div class="step-title"><span class="badge-step">Шаг 3</span> Анализ результатов</div>
-        <ul class="help-list" style="margin-bottom: 0;">
-          <li><strong>Верхние карточки и низ Блока 3:</strong> Показывают итоговую <strong>Чистую прибыль</strong>, рентабельность продаж (<strong>ROS</strong>) и окупаемость вложений (<strong>ROI</strong>).</li>
-          <li><strong>Блок «4. Эффективность маркетинга и ROI»:</strong> Показывает стоимость привлечения покупателя (<strong>CAC</strong>) и пожизненную ценность клиента (<strong>LTV</strong>). Нормой для здорового бизнеса считается соотношение <code>LTV / CAC &gt; 3</code>.</li>
-          <li><strong>Блок «5. Рентабельность и безубыточность»:</strong> Отображает <strong>Точку безубыточности (BEP)</strong> в клиентах и деньгах, а также <strong>Запас прочности</strong> бизнеса.</li>
-        </ul>
-      </div>
-
-      <div class="step-box">
-        <div class="step-title"><span class="badge-step">Шаг 4</span> Сравнение сценариев и экспорт</div>
-        <ul class="help-list" style="margin-bottom: 0;">
-          <li><strong>A/B-моделирование:</strong> Нажмите <code>Копировать А → Б</code>, переключитесь на вкладку <strong>«План Б (Альтернативный)»</strong> в шапке калькулятора и измените ключевые метрики, чтобы найти точки роста.</li>
-          <li><strong>Выгрузка отчета:</strong> Сохраните готовую финансовую модель для работы в таблицах кнопкой <code>Excel (.xlsx)</code> (файл создастся с 5 листами) или сформируйте документ для печати через <code>Печать / PDF</code>.</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- 4. Налоговые режимы -->
-    <section id="taxes" class="card help-section">
-      <div class="sec-head">
-        <h2>🏛 4. Налоговые режимы РФ (2026)</h2>
-        <a href="#toc" class="back-toc">↑ К содержанию</a>
-      </div>
-      <p class="help-p">В калькуляторе реализован автоматический расчет налогов для всех основных режимов. В зависимости от выбранного режима меняются доступные для ввода поля и логика расчетов:</p>
-      
-      <ul class="help-list">
-        <li><strong>УСН 6% (Доходы):</strong> Налог 6% от всей выручки. НДС не начисляется. Подходит для большинства небольших бизнесов.</li>
-        <li><strong>УСН 15% (Доходы − Расходы):</strong> Налог 15% от разницы между выручкой и подтвержденными расходами (COGS, маркетинг, аренда, зарплаты).</li>
-        <li><strong>УСН + НДС 5% / 7%:</strong> Применяется при превышении лимитов доходов. НДС считается «с оборота» (без вычетов входного НДС), плюс уплачивается стандартный УСН 6%.</li>
-        <li><strong>ОСНО (НДС 22% + Прибыль 25%):</strong> Общая система. НДС 22% с реализации за вычетом входного НДС (с себестоимости и переменных расходов). Налог на прибыль 25% с EBITDA минус НДС.</li>
-        <li><strong>ПСН (Патент):</strong> Стоимость патента фиксирована и зависит от региона. В калькуляторе вы вводите стоимость патента в месяц, и она вычитается из прибыли. НДС нет.</li>
-        <li><strong>НПД (Самозанятые):</strong> Налог 6% с выручки (упрощенно). Нет страховых взносов и НДС.</li>
-        <li><strong>АУСН (8% или 20%):</strong> Автоматизированная УСН. 8% с доходов или 20% с разницы. Нет страховых взносов.</li>
-        <li><strong>ЕСХН 6%:</strong> Сельскохозяйственный налог (Доходы минус расходы).</li>
+    <div class="section-card" id="taxes">
+      <h2>🏛 4. Налоговые режимы РФ (2026)</h2>
+      <ul>
+        <li><strong>УСН 6% (Доходы):</strong> налог 6% от всей выручки. НДС не начисляется.</li>
+        <li><strong>УСН 15% (Доходы − Расходы):</strong> 15% от разницы между выручкой и подтвержденными расходами.</li>
+        <li><strong>УСН + НДС 5% / 7%:</strong> применяется при превышении лимитов. НДС «с оборота» + стандартный УСН 6%.</li>
+        <li><strong>ОСНО:</strong> НДС 22% с вычетом входного + налог на прибыль 25% с EBITDA минус НДС.</li>
+        <li><strong>ПСН (Патент):</strong> фиксированная стоимость патента в месяц. НДС нет.</li>
+        <li><strong>НПД (Самозанятые):</strong> 6% с выручки, без страховых взносов и НДС.</li>
+        <li><strong>АУСН 8% / 20%:</strong> автоматизированная УСН, без страховых взносов.</li>
+        <li><strong>ЕСХН 6%:</strong> сельскохозяйственный налог (доходы минус расходы).</li>
       </ul>
-    </section>
+      <a href="#toc" class="back-link">↑ К содержанию</a>
+    </div>
 
-    <!-- 5. Справочник метрик -->
-    <section id="metrics" class="card help-section">
-      <div class="sec-head">
-        <h2>📖 5. Справочник ключевых метрик</h2>
-        <a href="#toc" class="back-toc">↑ К содержанию</a>
-      </div>
-      <div style="overflow-x: auto;">
-        <table class="compare-table">
+    <div class="section-card" id="metrics">
+      <h2>📖 5. Справочник ключевых метрик</h2>
+      <div class="table-wrap">
+        <table>
           <thead>
-            <tr>
-              <th style="width: 110px;">Метрика</th>
-              <th style="width: 240px; text-align: left;">Расшифровка</th>
-              <th style="text-align: left;">Что означает в расчетах</th>
-            </tr>
+            <tr><th>Метрика</th><th>Расшифровка</th><th>Что означает</th></tr>
           </thead>
           <tbody>
-            <tr>
-              <td><code>UA</code></td>
-              <td style="text-align: left;">User Acquisition</td>
-              <td style="text-align: left;">Количество привлеченных пользователей (входящий трафик).</td>
-            </tr>
-            <tr>
-              <td><code>C1</code></td>
-              <td style="text-align: left;">Conversion Rate</td>
-              <td style="text-align: left;">Конверсия из посетителя в первую покупку (%).</td>
-            </tr>
-            <tr>
-              <td><code>AVP</code></td>
-              <td style="text-align: left;">Average Value of Purchase</td>
-              <td style="text-align: left;">Средний чек одной покупки.</td>
-            </tr>
-            <tr>
-              <td><code>COGS</code></td>
-              <td style="text-align: left;">Cost of Goods Sold</td>
-              <td style="text-align: left;">Прямая себестоимость проданных товаров или услуг.</td>
-            </tr>
-            <tr>
-              <td><code>CAC</code></td>
-              <td style="text-align: left;">Customer Acquisition Cost</td>
-              <td style="text-align: left;">Стоимость привлечения одного реального платящего клиента.</td>
-            </tr>
-            <tr>
-              <td><code>LTV</code></td>
-              <td style="text-align: left;">Lifetime Value</td>
-              <td style="text-align: left;">Совокупная прибыль, которую приносит один клиент за все время работы с ним.</td>
-            </tr>
-            <tr>
-              <td><code>EBITDA</code></td>
-              <td style="text-align: left;">Earnings Before Interest, Taxes...</td>
-              <td style="text-align: left;">Операционная прибыль до вычета налогов, процентов и амортизации.</td>
-            </tr>
-            <tr>
-              <td><code>BEP</code></td>
-              <td style="text-align: left;">Break-Even Point</td>
-              <td style="text-align: left;">Точка безубыточности (объем выручки или клиентов для выхода в «ноль»).</td>
-            </tr>
-            <tr>
-              <td><code>ROS</code></td>
-              <td style="text-align: left;">Return on Sales</td>
-              <td style="text-align: left;">Рентабельность продаж (доля чистой прибыли в общей выручке).</td>
-            </tr>
-            <tr>
-              <td><code>ROI / ROMI</code></td>
-              <td style="text-align: left;">Return on (Marketing) Investment</td>
-              <td style="text-align: left;">Окупаемость общих или маркетинговых вложений.</td>
-            </tr>
+            <tr><td><code>UA</code></td><td>User Acquisition</td><td>Количество привлеченных пользователей</td></tr>
+            <tr><td><code>C1</code></td><td>Conversion Rate</td><td>Конверсия из посетителя в первую покупку (%)</td></tr>
+            <tr><td><code>AVP</code></td><td>Average Value of Purchase</td><td>Средний чек одной покупки</td></tr>
+            <tr><td><code>COGS</code></td><td>Cost of Goods Sold</td><td>Прямая себестоимость проданных товаров</td></tr>
+            <tr><td><code>CAC</code></td><td>Customer Acquisition Cost</td><td>Стоимость привлечения одного платящего клиента</td></tr>
+            <tr><td><code>LTV</code></td><td>Lifetime Value</td><td>Совокупная прибыль от клиента за всё время</td></tr>
+            <tr><td><code>EBITDA</code></td><td>Earnings Before Interest, Taxes…</td><td>Операционная прибыль до налогов и амортизации</td></tr>
+            <tr><td><code>BEP</code></td><td>Break-Even Point</td><td>Точка безубыточности</td></tr>
+            <tr><td><code>ROS</code></td><td>Return on Sales</td><td>Рентабельность продаж</td></tr>
+            <tr><td><code>ROI / ROMI</code></td><td>Return on (Marketing) Investment</td><td>Окупаемость общих или маркетинговых вложений</td></tr>
           </tbody>
         </table>
       </div>
-    </section>
+      <a href="#toc" class="back-link">↑ К содержанию</a>
+    </div>
 
-    <!-- 6. Типичные ошибки при расчетах -->
-    <section id="mistakes" class="card help-section">
-      <div class="sec-head">
-        <h2>⚠️ 6. Типичные ошибки при расчетах</h2>
-        <a href="#toc" class="back-toc">↑ К содержанию</a>
-      </div>
-      <p class="help-p">При первичном заполнении финансовой модели часто допускаются ошибки, которые завышают прибыль на экране, но приводят к убыткам в реальности:</p>
+    <div class="section-card" id="mistakes">
+      <h2>⚠️ 6. Типичные ошибки при расчетах</h2>
 
-      <div class="err-item">
-        <div class="err-title">1. Конверсия в покупку C1 = 100% (как в демо-примере)</div>
-        <div>Указание конверсии 100% означает, что абсолютно каждый посетитель совершает покупку. Из-за этого стоимость лида (<code>CPA</code>) приравнивается к стоимости покупателя (<code>CAC</code>), что искажает окупаемость рекламы.</div>
-        <div class="err-fix">✓ Как правильно: ставьте реалистичные значения для вашей ниши (например, 1%–3% для интернет-магазинов или 10%–25% для офлайн-точек).</div>
+      <div class="mistake">
+        <strong>1. Конверсия C1 = 100%</strong>
+        <p>Указание конверсии 100% означает, что каждый посетитель совершает покупку — это искажает окупаемость.</p>
+        <span class="fix">✓ Ставьте реалистичные значения: 1–3% для интернет-магазинов, 10–25% для офлайн-точек.</span>
       </div>
 
-      <div class="err-item">
-        <div class="err-title">2. Смешивание временных периодов</div>
-        <div>Трафик (<code>UA</code>) и рекламный бюджет (<code>AC</code>) вводятся за 1 неделю, а аренда и зарплаты (<code>Admin OPEX</code>) — за 1 месяц.</div>
-        <div class="err-fix">✓ Как правильно: приведите все показатели к единому расчетному периоду — оптимально считать модель ровно за 1 календарный месяц.</div>
+      <div class="mistake">
+        <strong>2. Смешивание временных периодов</strong>
+        <p>Трафик и реклама — за неделю, аренда и зарплаты — за месяц.</p>
+        <span class="fix">✓ Приведите все показатели к единому периоду — оптимально 1 календарный месяц.</span>
       </div>
 
-      <div class="err-item">
-        <div class="err-title">3. Двойной учет одних и тех же расходов</div>
-        <div>Затраты на упаковку или доставку одновременно закладываются в процент себестоимости (<code>COGS, %</code>) и дублируются в <em>«Расходных материалах»</em> или <em>«Коммерческих расходах (SC)»</em>.</div>
-        <div class="err-fix">✓ Как правильно: в <code>COGS</code> — только закупка/производство товара, в <code>Расходные материалы</code> — упаковка на 1 заказ, в <code>SC</code> — комиссии эквайринга, маркетплейсов и доставка.</div>
+      <div class="mistake">
+        <strong>3. Двойной учет расходов</strong>
+        <p>Упаковка одновременно в <code>COGS</code> и в «Расходных материалах».</p>
+        <span class="fix">✓ В <code>COGS</code> — только закупка товара, в «Расходники» — упаковка, в <code>SC</code> — комиссии и доставка.</span>
       </div>
 
-      <div class="err-item">
-        <div class="err-title">4. Недоучет зарплаты маркетологов в рекламном бюджете</div>
-        <div>В поле <em>«Расходы на маркетинг (AC)»</em> вписывают только бюджет рекламных кабинетов, забывая про оплату услуг таргетолога или подрядчиков.</div>
-        <div class="err-fix">✓ Как правильно: суммируйте в поле <code>AC</code> прямой рекламный бюджет и расходы на специалистов по трафику.</div>
+      <div class="mistake">
+        <strong>4. Недоучет зарплаты маркетологов</strong>
+        <p>В <code>AC</code> вписывают только бюджет рекламных кабинетов.</p>
+        <span class="fix">✓ Суммируйте в <code>AC</code> прямой рекламный бюджет и оплату специалистов по трафику.</span>
       </div>
 
-      <div class="err-item">
-        <div class="err-title">5. Оптимистичный прогноз повторных покупок (APC и Lifetime)</div>
-        <div>На старте проекта закладывается 5 повторных покупок на клиента без реальной статистики удержания, из-за чего убыточная первая продажа маскируется высоким <code>LTV</code>.</div>
-        <div class="err-fix">✓ Как правильно: в «Плане А» всегда ставьте <code>APC = 1</code> и <code>Lifetime = 1</code>, чтобы проверить окупаемость с первой продажи, а повторные покупки тестируйте в «Плане Б».</div>
+      <div class="mistake">
+        <strong>5. Оптимистичный прогноз повторных покупок</strong>
+        <p>На старте закладывают 5 повторных покупок без реальной статистики.</p>
+        <span class="fix">✓ В «Плане А» ставьте <code>APC = 1</code> и <code>Lifetime = 1</code>, повторные покупки тестируйте в «Плане Б».</span>
       </div>
-    </section>
+      <a href="#toc" class="back-link">↑ К содержанию</a>
+    </div>
 
-    <!-- 7. Частые вопросы (FAQ) -->
-    <section id="faq" class="card help-section">
-      <div class="sec-head">
-        <h2>❓ 7. Частые вопросы (FAQ)</h2>
-        <a href="#toc" class="back-toc">↑ К содержанию</a>
+    <div class="section-card" id="faq">
+      <h2>❓ 7. Частые вопросы (FAQ)</h2>
+
+      <div class="faq-item">
+        <strong>1. Почему я не могу изменить цифры в некоторых полях?</strong>
+        Редактировать можно только поля ввода с рамкой. Остальные рассчитываются автоматически — это защита от случайного удаления формул.
       </div>
 
-      <details class="faq-item">
-        <summary>1. Почему я не могу изменить цифры в некоторых полях?</summary>
-        <div class="faq-body">
-          В калькуляторе реализована защита от случайного удаления формул. Редактировать можно <strong>только ячейки со светлой заливкой и рамкой</strong> (вводные данные). Остальные поля рассчитываются автоматически.
-        </div>
-      </details>
+      <div class="faq-item">
+        <strong>2. В чем разница между CPA и CAC?</strong>
+        <code>CPA</code> — стоимость лида (посетителя). <code>CAC</code> — стоимость реального покупателя. При <code>C1 &lt; 100%</code> CAC всегда выше CPA.
+      </div>
 
-      <details class="faq-item">
-        <summary>2. В чем разница между CPA и CAC в Блоке 4?</summary>
-        <div class="faq-body">
-          <strong>CPA</strong> — стоимость привлечения одного потенциального клиента (посетителя/лида). <strong>CAC</strong> — стоимость привлечения одного реального покупателя. Если конверсия (<code>C1</code>) ниже 100%, стоимость покупателя (<code>CAC</code>) всегда будет выше стоимости лида (<code>CPA</code>).
-        </div>
-      </details>
+      <div class="faq-item">
+        <strong>3. Какое соотношение LTV / CAC считается нормальным?</strong>
+        Ориентир — <code>LTV / CAC ≥ 3</code>. Если меньше 1 — бизнес работает в убыток на каждом клиенте.
+      </div>
 
-      <details class="faq-item">
-        <summary>3. Какое соотношение LTV / CAC считается нормальным для бизнеса?</summary>
-        <div class="faq-body">
-          Ориентиром для здоровой бизнес-модели считается показатель <code>LTV / CAC &gt;= 3</code> (клиент приносит минимум в 3 раза больше прибыли, чем потрачено на его привлечение). Если показатель меньше <code>1</code> — бизнес работает в убыток на каждом клиенте.
-        </div>
-      </details>
+      <div class="faq-item">
+        <strong>4. За какой период вводить данные?</strong>
+        Важно соблюдать единый временной горизонт. Если трафик за месяц — то аренда, зарплаты и Lifetime тоже за месяц.
+      </div>
 
-      <details class="faq-item">
-        <summary>4. За какой период нужно вводить данные (день, месяц, год)?</summary>
-        <div class="faq-body">
-          Калькулятор универсален, но важно соблюдать <strong>единый временной горизонт</strong> для всех полей. Если трафик и реклама указаны за 1 месяц, то аренда, зарплаты и время жизни клиента также должны быть указаны за 1 месяц.
-        </div>
-      </details>
+      <div class="faq-item">
+        <strong>5. Как учитывать расходы для онлайн-бизнеса без офиса?</strong>
+        Поставьте <code>0</code> в полях «Площадь аренды» и «Ставка аренды». Если нет упаковки — <code>0</code> в «Расходные материалы».
+      </div>
 
-      <details class="faq-item">
-        <summary>5. Как учитывать расходы, если у меня онлайн-бизнес без офиса?</summary>
-        <div class="faq-body">
-          В <strong>Блоке 2 («Операционные допущения»)</strong> просто поставьте <code>0</code> в полях <em>«Площадь аренды»</em> и <em>«Ставка аренды»</em>. Если нет затрат на упаковку, также укажите <code>0</code> в поле <em>«Расходные материалы на 1 покупку»</em>.
-        </div>
-      </details>
+      <div class="faq-item">
+        <strong>6. Сохранятся ли данные при обновлении страницы?</strong>
+        Да, данные автоматически сохраняются в браузере (localStorage). Для надежности регулярно экспортируйте модель в <code>Excel</code> или <code>PDF</code>.
+      </div>
 
-      <details class="faq-item">
-        <summary>6. Сохранятся ли мои данные, если я закрою или обновлю страницу?</summary>
-        <div class="faq-body">
-          Чтобы не потерять расчеты при случайном обновлении вкладки, регулярно сохраняйте готовую модель на компьютер кнопкой <code>Excel (.xlsx)</code> или <code>Печать / PDF</code> на верхней панели калькулятора. Также все введенные данные автоматически сохраняются в памяти браузера (localStorage).
-        </div>
-      </details>
+      <div class="faq-item">
+        <strong>7. Как рассчитываются налоги для ОСНО?</strong>
+        НДС 22% с реализации за вычетом входного НДС (с себестоимости и переменных расходов) + налог на прибыль 25% с EBITDA минус НДС.
+      </div>
+      <a href="#toc" class="back-link">↑ К содержанию</a>
+    </div>
 
-      <details class="faq-item">
-        <summary>7. Как рассчитываются налоги для ОСНО?</summary>
-        <div class="faq-body">
-          В калькуляторе для ОСНО заложена ставка НДС 22% с вычетом входного НДС (по себестоимости и переменным расходам) и налог на прибыль 25% с операционной прибыли (EBITDA) за вычетом НДС.
-        </div>
-      </details>
-    </section>
-
-    <!-- Нижняя навигация -->
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 16px;">
-      <a href="#toc" class="back-toc" style="padding: 7px 12px; font-size: 12.5px;">↑ Вернуться к содержанию</a>
-      <a href="index.html" style="text-decoration: none;">
-        <button type="button" class="primary">← Вернуться в калькулятор</button>
-      </a>
+    <div style="text-align: center; margin: 30px 0;">
+      <a href="index.html" class="back-link">← Вернуться в калькулятор</a>
     </div>
 
   </div>
 
-  <script>
-    // Логика переключения темы для страницы справки
-    (function () {
-      var THEME_KEY = 'unit_econ_theme';
-      
-      function getStoredTheme() {
-        try { var t = localStorage.getItem(THEME_KEY); if (t === 'light' || t === 'dark') return t; } catch (e) {}
-        return null;
-      }
-      function getSystemTheme() {
-        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) return 'dark';
-        return 'light';
-      }
-      function applyTheme(theme) {
-        document.documentElement.setAttribute('data-theme', theme);
-        var btn = document.getElementById('themeToggleBtn');
-        if (btn) {
-          btn.setAttribute('aria-label', theme === 'dark' ? 'Переключить на светлую тему' : 'Переключить на тёмную тему');
-          btn.title = theme === 'dark' ? 'Светлая тема' : 'Тёмная тема';
-        }
-      }
-
-      var stored = getStoredTheme();
-      applyTheme(stored || getSystemTheme());
-
-      var btn = document.getElementById('themeToggleBtn');
-      if (btn) {
-        btn.addEventListener('click', function () {
-          var current = document.documentElement.getAttribute('data-theme') || getSystemTheme();
-          var next = current === 'dark' ? 'light' : 'dark';
-          applyTheme(next);
-          try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
-        });
-      }
-
-      if (window.matchMedia) {
-        var mq = window.matchMedia('(prefers-color-scheme: dark)');
-        var handler = function () { if (!getStoredTheme()) applyTheme(getSystemTheme()); };
-        if (mq.addEventListener) mq.addEventListener('change', handler);
-        else if (mq.addListener) mq.addListener(handler);
-      }
-    })();
-  </script>
 </body>
 </html>
